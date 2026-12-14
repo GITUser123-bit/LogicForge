@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.local
+
+# Local screenshots and editor files
+*.png
+!public/**/*.png
+.vscode/
+.freebuff/
+
+# OS files
+.DS_Store
+Thumbs.db

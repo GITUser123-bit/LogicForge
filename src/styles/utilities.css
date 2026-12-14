@@ -1,0 +1,480 @@
+/* LogicForge utilities: animation, reduced motion and responsive rules. */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.anim-rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+html[data-animations='off'] *,
+html[data-animations='off'] *::before,
+html[data-animations='off'] *::after {
+  animation: none !important;
+  transition-duration: 0.001ms !important;
+}
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1080px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero__visual {
+    order: 2;
+  }
+  .hero-stack {
+    max-width: 420px;
+  }
+  .practice-layout,
+  .challenge-layout,
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .practice-summary,
+  .settings-side {
+    position: static;
+  }
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .results__main {
+    grid-template-columns: 1fr;
+  }
+  .results__viz {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .results__viz-grid {
+    width: min(320px, 100%);
+  }
+  .footer__grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+  .page-hero__split {
+    grid-template-columns: 1fr;
+  }
+  .challenge-art {
+    order: -1;
+    min-height: 240px;
+  }
+}
+
+/* Small tablet */
+@media (max-width: 860px) {
+  .stats-layout,
+  .about-split {
+    grid-template-columns: 1fr;
+  }
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .feature-grid,
+  .quality-grid,
+  .category-grid,
+  .category-grid--home {
+    grid-template-columns: 1fr 1fr;
+  }
+  .difficulty-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .daily-card {
+    grid-template-columns: 1fr;
+  }
+  .daily-card__art {
+    display: none;
+  }
+  .results__score {
+    margin-left: 0;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .results__score span {
+    display: inline;
+  }
+  .results__score em {
+    margin-left: auto;
+  }
+  .quiz-hud {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .quiz-hud__stats {
+    justify-content: flex-end;
+  }
+  .explanation__compare {
+    grid-template-columns: 1fr;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+  .hero {
+    padding-top: 44px;
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 8vw, 3.4rem);
+  }
+  .hero-stack {
+    aspect-ratio: auto;
+    height: 380px;
+    max-width: 400px;
+  }
+  .hero-card__series span {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .container {
+    width: min(var(--container), 100% - 36px);
+  }
+  .section {
+    padding: 48px 0;
+  }
+  .section--tight {
+    padding: 28px 0;
+  }
+  .navbar__inner {
+    gap: 8px;
+  }
+  .logo__text {
+    font-size: 1.08rem;
+  }
+  .navbar__actions {
+    gap: 2px;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat-card {
+    padding: 15px 16px;
+  }
+  .stat-card__value {
+    font-size: 1.55rem;
+  }
+  .stat-card__icon {
+    width: 28px;
+    height: 28px;
+  }
+  .feature-grid,
+  .category-grid,
+  .category-grid--home,
+  .quality-grid {
+    grid-template-columns: 1fr;
+  }
+  .difficulty-grid,
+  .difficulty-grid--practice {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+  .category-picker {
+    grid-template-columns: 1fr;
+    max-height: 340px;
+  }
+  .setup-block {
+    padding: 20px;
+  }
+  .practice-summary {
+    position: static;
+  }
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+  .hero__points {
+    gap: 6px 14px;
+  }
+  .hero__points li {
+    font-size: 0.8rem;
+  }
+  .hero-stack {
+    height: 340px;
+  }
+  .hero-card--question {
+    right: 26px;
+    top: 10px;
+    padding: 20px;
+  }
+  .hero-card--feedback {
+    left: -4px;
+    bottom: 52px;
+    width: 86%;
+    padding: 12px 14px;
+  }
+  .hero-float--score {
+    display: none;
+  }
+  .hero-float--streak {
+    top: -12px;
+  }
+  .hero-deco {
+    display: none;
+  }
+  .daily-card {
+    padding: 24px;
+    border-radius: var(--radius-lg);
+  }
+  .daily-card__actions .btn {
+    width: 100%;
+  }
+  .theme-options {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+  }
+  .theme-preview {
+    height: 54px;
+  }
+  .theme-option {
+    padding: 7px;
+  }
+  .theme-option__label {
+    font-size: 0.72rem;
+  }
+  .timer-options {
+    grid-template-columns: 1fr;
+  }
+  .data-action {
+    align-items: flex-start;
+  }
+  .data-action .btn {
+    width: 100%;
+  }
+  .question-card {
+    border-radius: var(--radius);
+  }
+  .option {
+    padding: 13px 14px;
+  }
+  .option__status {
+    display: none;
+  }
+  .options {
+    gap: 8px;
+  }
+  .question-card__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .question-card__actions .btn {
+    width: 100%;
+  }
+  .question-card__shortcut {
+    text-align: center;
+    font-size: 0.72rem;
+  }
+  .question-card__verdict {
+    justify-content: center;
+  }
+  .quiz-topbar {
+    align-items: flex-start;
+  }
+  .quiz-badges {
+    width: 100%;
+  }
+  .number-cell {
+    width: 46px;
+    height: 46px;
+  }
+  .results__viz {
+    justify-content: center;
+  }
+  .results__viz-grid {
+    width: 100%;
+  }
+  .results__actions .btn {
+    flex: 1;
+  }
+  .results__head {
+    gap: 12px;
+  }
+  .results__trophy {
+    width: 52px;
+    height: 52px;
+  }
+  .footer {
+    padding-top: 40px;
+  }
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .footer__col a {
+    max-width: 100%;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+  .footer__bottom {
+    margin-top: 28px;
+  }
+  .accessibility-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .categories-summary {
+    align-items: flex-start;
+  }
+  .categories-summary__actions {
+    width: 100%;
+  }
+  .categories-summary__actions .btn {
+    flex: 1;
+  }
+  .challenge-stats {
+    grid-template-columns: 1fr;
+  }
+  .settings-side {
+    display: none;
+  }
+  .page-hero {
+    padding-top: 34px;
+  }
+  .page-hero__row .btn {
+    width: 100%;
+  }
+  .cta-band {
+    padding: 26px 22px;
+  }
+  .cta-band__actions {
+    width: 100%;
+  }
+  .cta-band__actions .btn {
+    flex: 1;
+  }
+  .completed-panel {
+    padding: 28px 20px;
+    margin-top: 20px;
+  }
+  .completed-panel__actions .btn {
+    width: 100%;
+  }
+  .dialog {
+    padding: 22px;
+  }
+  .quiz-footer {
+    justify-content: center;
+    text-align: center;
+  }
+  .bar-row__top {
+    flex-direction: column;
+    gap: 1px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 400px) {
+  .container {
+    width: min(var(--container), 100% - 28px);
+  }
+  .navbar__actions .icon-btn:first-child {
+    width: 36px;
+    height: 36px;
+  }
+  .segmented {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .segmented__item {
+    flex: 1;
+    padding: 7px 8px;
+  }
+  .setup-options {
+    gap: 18px;
+  }
+  .field {
+    width: 100%;
+  }
+  .difficulty-grid {
+    grid-template-columns: 1fr;
+  }
+  .theme-options {
+    grid-template-columns: 1fr;
+  }
+  .theme-preview {
+    display: none;
+  }
+  .quiz-badges .category-pill {
+    display: none;
+  }
+  .hero-card__series span {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "LogicForge",
+  "short_name": "LogicForge",
+  "description": "Practice logical reasoning with puzzles, six difficulty levels and step-by-step explanations.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9ED",
+  "theme_color": "#FFB52E",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
