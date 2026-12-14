@@ -8,9 +8,15 @@ import './styles/index.css';
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element not found');
 
+// Vite sets BASE_URL to /LogicForge/ in the Pages build and / in dev.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 createRoot(container).render(
   <StrictMode>
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter
+      basename={basename}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
       <SettingsProvider>
         <App />
       </SettingsProvider>
