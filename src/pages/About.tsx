@@ -210,12 +210,20 @@ export function About() {
             <div className="cta-band__copy">
               <Eyebrow icon="mail">Questions or feedback?</Eyebrow>
               <h2>Tell us what would help.</h2>
-              <p>Found a question that could be clearer? We welcome corrections and ideas.</p>
+              <p>
+                Found a question that could be clearer? We welcome corrections and ideas. Feedback
+                goes through GitHub, so you need a free GitHub account.
+              </p>
             </div>
             <div className="cta-band__actions">
-              <a href="mailto:hello@logicforge.app" className="btn btn--dark btn--lg">
-                hello@logicforge.app
-                <Icon name="mail" size={17} />
+              <a
+                href="https://github.com/GITUser123-bit/LogicForge/issues"
+                className="btn btn--dark btn--lg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Send feedback on GitHub
+                <Icon name="arrowRight" size={17} />
               </a>
             </div>
           </div>

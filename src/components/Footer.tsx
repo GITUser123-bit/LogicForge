@@ -59,7 +59,13 @@ export function Footer() {
           <h3>Legal</h3>
           <Link to="/privacy">Privacy Policy</Link>
           <Link to="/terms">Terms of Use</Link>
-          <a href="mailto:hello@logicforge.app">Contact</a>
+          <a
+            href="https://github.com/GITUser123-bit/LogicForge/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Send feedback on GitHub
+          </a>
         </div>
       </div>
 

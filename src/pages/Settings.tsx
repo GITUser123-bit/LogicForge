@@ -201,8 +201,18 @@ export function Settings() {
                 <Link to="/about">About LogicForge <Icon name="arrowRight" size={15} /></Link>
                 <Link to="/privacy">Privacy Policy <Icon name="arrowRight" size={15} /></Link>
                 <Link to="/terms">Terms of Use <Icon name="arrowRight" size={15} /></Link>
-                <a href="mailto:hello@logicforge.app">Contact us <Icon name="mail" size={15} /></a>
+                <a
+                  href="https://github.com/GITUser123-bit/LogicForge/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Send feedback on GitHub <Icon name="arrowRight" size={15} />
+                </a>
               </div>
+              <p className="settings-footnote">
+                <Icon name="info" size={15} /> Feedback goes through GitHub and needs a free GitHub
+                account.
+              </p>
             </section>
           </div>
 

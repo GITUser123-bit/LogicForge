@@ -70,8 +70,15 @@ export function Terms() {
 
           <h2>Contact</h2>
           <p>
-            Questions can be sent to{' '}
-            <a href="mailto:hello@logicforge.app">hello@logicforge.app</a>.
+            Questions can be sent through our{' '}
+            <a
+              href="https://github.com/GITUser123-bit/LogicForge/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub feedback page
+            </a>
+            . You need a free GitHub account to post.
           </p>
         </div>
       </section>
